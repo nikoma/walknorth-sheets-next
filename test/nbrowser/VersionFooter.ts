@@ -37,46 +37,18 @@ describe("VersionFooter", function() {
       await restartWithDeploymentType("core");
     });
 
-    it("shows a community banner in the doc page left panel", async function() {
+    it("omits the community banner from the doc page in both panel states", async function() {
       await mainSession.loadDoc(`/doc/${docId}`);
       await gu.toggleSidePanel("left", "open");
+      assert.isFalse(await driver.find(".test-version-footer").isPresent());
 
-      const footer = await driver.find(".test-version-footer");
-      assert.include(await footer.getText(), "Grist Community edition");
-      assert.include(await footer.getText(), "No official support");
-    });
-
-    it("shows a popup with version and links on hover", async function() {
-      await driver.find(".test-version-footer").mouseMove();
-      const popup = await driver.findWait(".test-version-footer-popup", 2000);
-      assert.equal(await popup.find(".test-version-footer-popup-title").getText(), "Grist Community edition");
-      assert.match(await popup.find(".test-version-footer-popup-version").getText(), /^Version \d+\./);
-      const links = await popup.findAll(".test-version-footer-popup-link", l => l.getAttribute("href"));
-      assert.lengthOf(links, 2);
-      assert.match(links[0], /grist-core\/releases\/tag/);
-      assert.match(links[1], /grist-edition-comparison/);
-
-      await popup.mouseMove();
-      await driver.sleep(500);
-      assert.isTrue(await driver.find(".test-version-footer-popup").isDisplayed());
-
-      await driver.find(".test-top-header").mouseMove();
-      await gu.waitToPass(async () => {
-        assert.isFalse(await driver.find(".test-version-footer-popup").isPresent());
-      }, 2000);
-    });
-
-    it("shows only the logo when the panel is collapsed", async function() {
       await gu.toggleSidePanel("left", "close");
-      const footer = await driver.find(".test-version-footer");
-      assert.isTrue(await footer.isDisplayed());
-      assert.equal(await footer.getText(), "");
-      await gu.toggleSidePanel("left", "open");
+      assert.isFalse(await driver.find(".test-version-footer").isPresent());
     });
 
-    it("shows the footer on the home page", async function() {
+    it("omits the community banner from the home page", async function() {
       await mainSession.loadDocMenu("/");
-      assert.include(await driver.find(".test-version-footer").getText(), "Grist Community edition");
+      assert.isFalse(await driver.find(".test-version-footer").isPresent());
     });
   });
 
