@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f7">
+  <title>Walknorth Sheets</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <span class="mark" aria-hidden="true"></span>
+    <a class="brand" href="/">Walknorth Sheets</a>
+    <label class="button primary import">Import file<input id="file" type="file" accept=".csv,.xlsx"></label>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head"><h1>Workbooks</h1><button id="new" type="button" class="icon" aria-label="New workbook">+</button></div>
+      <nav id="workbooks" aria-label="Workbooks"></nav>
+    </aside>
+    <main id="workspace">
+      <section id="empty" class="empty">
+        <h2>Start a workbook</h2>
+        <p>Create a blank workbook or import a CSV or Excel file.</p>
+        <button id="empty-new" type="button" class="button">New workbook</button>
+      </section>
+      <section id="workbook" hidden>
+        <div class="workbook-head"><h2 id="title"></h2><p id="count"></p></div>
+        <nav id="sheets" class="tabs" aria-label="Sheets"></nav>
+        <div class="toolbar">
+          <button id="add-row" class="button" type="button">Add row</button>
+          <button id="add-column" class="button" type="button">Add column</button>
+          <button id="add-formula" class="button" type="button">Add formula column</button>
+        </div>
+        <div class="sheet-window" tabindex="0" aria-label="Spreadsheet grid">
+          <table id="grid" aria-label="Sheet rows"><thead></thead><tbody></tbody></table>
+        </div>
+        <footer class="pagination">
+          <span id="range"></span>
+          <button id="previous" class="button" type="button">Previous</button>
+          <button id="next" class="button" type="button">Next</button>
+        </footer>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <h2>New workbook</h2>
+      <label>Workbook name <input id="workbook-name" required maxlength="160" autofocus></label>
+      <div class="actions"><button class="button" id="new-cancel" type="button">Cancel</button><button class="button primary">Create workbook</button></div>
+    </form>
+  </dialog>
+  <dialog id="column-dialog">
+    <form id="column-form">
+      <h2 id="column-title">Add column</h2>
+      <label>Column name <input id="column-name" required maxlength="160" autofocus></label>
+      <label id="formula-field">TypeScript formula <input id="formula" maxlength="1024" placeholder='$Quantity * row["Unit price"]'><small>Use $Column, row["Column name"], or functions such as SUM and ROUND.</small></label>
+      <p id="column-error" role="alert"></p>
+      <div class="actions"><button class="button" id="column-cancel" type="button">Cancel</button><button class="button primary">Save column</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

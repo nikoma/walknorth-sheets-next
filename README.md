@@ -1,6 +1,8 @@
 # Grist
 
-This Walknorth fork can store versioned workbook snapshots in BicDB. See the [local preview](WALKNORTH.md).
+[Walknorth Sheets](native/README.md) is the local TypeScript and BicDB workbook editor. It starts fresh with CSV and Excel imports.
+
+This fork also includes the [Grist preview](WALKNORTH.md), which stores versioned Grist workbook snapshots in BicDB.
 
 Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.
 
