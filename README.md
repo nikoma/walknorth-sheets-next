@@ -1,5 +1,7 @@
 # Grist
 
+This Walknorth fork can store versioned workbook snapshots in BicDB. See the [local preview](WALKNORTH.md).
+
 Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.
 
 [![Grist Labs is hiring](https://img.shields.io/badge/Grist_Labs_is_hiring-Software_Engineer-16b378?style=for-the-badge)](https://www.getgrist.com/job-software-engineer/)

@@ -1,4 +1,5 @@
 import { HomeDBManager } from "app/gen-server/lib/homedb/HomeDBManager";
+import { getBicdbStorageOption } from "app/server/lib/configureBicdbExternalStorage";
 import { getFilesystemStorageOption } from "app/server/lib/configureFilesystemExternalStorage";
 import { getMinIOStorageOption } from "app/server/lib/configureMinIOExternalStorage";
 import { configureOpenAIAssistantV1 } from "app/server/lib/configureOpenAIAssistantV1";
@@ -8,6 +9,7 @@ import { Telemetry } from "app/server/lib/Telemetry";
 
 export function createCoreStorageOptions(): ICreateStorageOptions[] {
   return [
+    getBicdbStorageOption(),
     getMinIOStorageOption(),
     // filesystem is last so a real backend takes precedence if both are configured.
     getFilesystemStorageOption(),

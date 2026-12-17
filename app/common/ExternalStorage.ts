@@ -5,5 +5,6 @@ export const StorageBackendName = StringUnion(
   "s3",
   "azure",
   "filesystem",
+  "bicdb",
 );
 export type StorageBackendName = typeof StorageBackendName.type;

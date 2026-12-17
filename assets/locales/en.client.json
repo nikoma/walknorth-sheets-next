@@ -3156,6 +3156,9 @@
         "Invalid domain.": "Invalid domain."
     },
     "BackupsSection": {
+        "BicDB": "BicDB",
+        "Set this environment variable and restart Grist to enable BicDB storage:": "Set this environment variable and restart Grist to enable BicDB storage:",
+        "Stores versioned document snapshots in BicDB.": "Stores versioned document snapshots in BicDB.",
         "AWS S3 via native AWS SDK. Supports IAM roles and AWS-native auth.": "AWS S3 via native AWS SDK. Supports IAM roles and AWS-native auth.",
         "Any S3-compatible store with bucket versioning, such as RustFS, or AWS S3 itself.": "Any S3-compatible store with bucket versioning, such as RustFS, or AWS S3 itself.",
         "Active": "Active",

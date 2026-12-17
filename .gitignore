@@ -110,3 +110,6 @@ xunit.xml
 
 # Installed edition written by the post-install hook (install_edition.sh).
 /grist-edition
+
+# Walknorth local preview data
+/.walknorth-local/

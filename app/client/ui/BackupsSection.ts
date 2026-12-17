@@ -59,6 +59,10 @@ const STORAGE_BACKENDS: Record<BackendName, BackendInfo> = {
     label: () => t("Local filesystem (test only)"),
     description: () => t("Stores document snapshots on the local filesystem. For tests only, not production."),
   },
+  bicdb: {
+    label: () => t("BicDB"),
+    description: () => t("Stores versioned document snapshots in BicDB."),
+  },
   none: {
     label: () => t("No external storage"),
     description: () => t("Documents stored on local disk only."),
@@ -354,6 +358,12 @@ export class BackupsSection extends Disposable {
       if (!selected) { return null; }
 
       switch (selected) {
+        case "bicdb": {
+          return cssInstructions(
+            dom("div", t("Set this environment variable and restart Grist to enable BicDB storage:")),
+            cssCodeBlock("GRIST_BICDB_URL=postgres://bicdb@127.0.0.1:5433/bicdb"),
+          );
+        }
         case "minio": {
           return cssInstructions(
             dom("div", t("Set these environment variables and restart Grist to enable S3-compatible storage:")),
